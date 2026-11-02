@@ -1,8 +1,6 @@
-import { Download } from 'lucide-react'
 import { siteConfig } from '@/data'
-import { ButtonLink } from '@/components/ui/Button'
-import Magnetic from '@/components/motion/Magnetic'
 import SaliencyName from './SaliencyName'
+import ExploreProjectsButton from './ExploreProjectsButton'
 
 const facts = [
   { value: '700+', label: 'problems solved' },
@@ -14,7 +12,7 @@ export default function Hero() {
   return (
     <section
       aria-label="Introduction"
-      className="relative flex min-h-[100svh] flex-col justify-end px-5 pb-10 pt-32 sm:px-8 lg:px-12"
+      className="relative flex min-h-[100svh] flex-col justify-end overflow-x-clip px-5 pb-10 pt-32 sm:px-8 lg:px-12"
     >
       <div className="mx-auto w-full max-w-page">
         <p className="mb-6 max-w-[36ch] font-body text-lead italic text-dim">{siteConfig.title}</p>
@@ -25,17 +23,8 @@ export default function Hero() {
           <p className="max-w-[38ch] font-body text-lead text-bone lg:col-span-7">
             {siteConfig.tagline}
           </p>
-          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-            <Magnetic>
-              <ButtonLink href="/#projects">View projects</ButtonLink>
-            </Magnetic>
-            <ButtonLink href="/#contact" variant="secondary">
-              Get in touch
-            </ButtonLink>
-            <ButtonLink href={siteConfig.resumeUrl} variant="secondary" download>
-              <Download size={16} aria-hidden />
-              Resume
-            </ButtonLink>
+          <div className="flex lg:col-span-5 lg:justify-end">
+            <ExploreProjectsButton />
           </div>
         </div>
 

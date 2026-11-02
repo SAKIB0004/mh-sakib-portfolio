@@ -21,9 +21,14 @@ import {
 /**
  * Web-slinging page transitions.
  *
- * Only *route changes* are animated (home <-> certifications <-> project).
- * Same-page #hash jumps, external links, modified clicks and new-tab links
- * are left to the browser. Flow:
+ * SCOPE: only the **project module** is animated. A navigation is animated when
+ * its destination is a case-study page (/projects/*) — from a project card,
+ * previous/next, the hero, the terminal — or when it returns from a case study
+ * to the project index (/#projects). Every other navigation (certifications,
+ * home sections, nav links, footer…) is a plain Next.js navigation. See
+ * `isProjectModuleNavigation`; that one predicate is the only place to change
+ * the scope. Same-page #hash jumps, external links, modified clicks and
+ * new-tab links are always left to the browser. Flow:
  *
  *   click -> strand shoots from the click point to a screen corner
  *         -> web panel irises shut from that corner  (cover, ~0.45s)
@@ -33,6 +38,20 @@ import {
  * Back/forward and direct URL loads commit before we can cover them, so they
  * keep the plain fade in app/template.tsx instead of flashing an animation.
  */
+
+const MODULE_PREFIX = '/projects'
+const inProjectModule = (pathname: string) =>
+  pathname === MODULE_PREFIX || pathname.startsWith(`${MODULE_PREFIX}/`)
+
+/**
+ * Should navigating from `fromPath` to `to` play the web-sling transition?
+ * Yes: entering or moving within the project module, or going back from it to
+ * the project index (`/#projects`). No: anything else.
+ */
+export function isProjectModuleNavigation(fromPath: string, to: URL): boolean {
+  if (inProjectModule(to.pathname)) return true
+  return inProjectModule(fromPath) && to.pathname === '/' && to.hash === '#projects'
+}
 
 export interface Point {
   x: number
@@ -141,11 +160,13 @@ export default function WebTransitionProvider({ children }: { children: React.Re
 
   const run = useCallback(
     async (href: string, from?: Point) => {
-      if (busy.current) return // never overlap two transitions
-      if (reduce) {
+      // Out of scope (or reduced motion): a plain navigation, no overlay at all.
+      const target = new URL(href, window.location.href)
+      if (reduce || !isProjectModuleNavigation(window.location.pathname, target)) {
         router.push(href)
         return
       }
+      if (busy.current) return // never overlap two transitions
       busy.current = true
       aborted.current = false
       const g = buildGeometry(from)
@@ -189,6 +210,7 @@ export default function WebTransitionProvider({ children }: { children: React.Re
       const url = new URL(a.href, window.location.href)
       if (url.origin !== window.location.origin) return
       if (url.pathname === window.location.pathname) return // same page: native hash scroll
+      if (!isProjectModuleNavigation(window.location.pathname, url)) return // out of scope: untouched
       e.preventDefault()
       const r = a.getBoundingClientRect()
       const from: Point =
