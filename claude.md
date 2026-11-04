@@ -1,7 +1,7 @@
 # CLAUDE.md — Project memory: Mahmudul Haque Sakib portfolio
 
 Personal portfolio for an AI/ML engineer. Live: https://mhsakib.vercel.app (Vercel, deployed via GitHub Actions in `.github/workflows`).
-Positioning comes from `data/index.ts` (`siteConfig`): **AI/ML Engineer & Research Enthusiast**. Do not re-brand as "backend developer" without being asked.
+Positioning comes from `data/index.ts` (`siteConfig`): **AI/ML Engineer & Research Enthusiast**. Do not re-brand as "backend developer" without being asked. (The Experience section now lists two real backend/full-stack roles, so hero title, About copy, meta description and keywords are still AI/ML-only — the owner should decide whether to update them; do not change them unprompted.)
 
 > Before every coding task, read `CLAUDE.md` and inspect the relevant existing implementation. After completing each coding task, update `CLAUDE.md` with important, durable architectural decisions, component changes, dependencies, conventions, and unresolved issues. Preserve existing guidance, avoid redundant entries, and never record secrets.
 
@@ -45,7 +45,7 @@ Every effect must respect reduced motion and have a touch/keyboard equivalent. N
 
 ## Gotchas learned
 - **SaliencyName alignment:** the heat layer is an aria-hidden duplicate of the h1. The h1 must stay `flow-root`, otherwise the first line's negative margin collapses and the layers misalign by 0.08em. Both layers must keep identical classes/line boxes.
-- `Skills` reads `skillGroups` (data). The older `skills` export is unused legacy.
+- `Skills` reads `skillGroups` (data) and so does the Terminal `skills` command (one source). The older `skills` export is unused legacy.
 - `app/api/contact/route.ts` (Resend) is deprecated/unused; safe to delete with the `resend` dep (not done yet).
 - Certificate dates are formatted in UTC to avoid off-by-one-day.
 - `background-clip:text` doesn't work reliably on transformed/overflow children — hence the overlay approach.
@@ -65,6 +65,13 @@ Every effect must respect reduced motion and have a touch/keyboard equivalent. N
 - **Interactions with other features:** Terminal Mode is docked at the *bottom*, so it never overlaps the top pill. The web-slinging transition now only plays for the project module (see below); every other dock/menu click is a plain Next navigation. Footer is unchanged (no bottom padding needed).
 - **Tokens / deps:** site tokens only (`ink`, `line`, `dim`, `bone`, `signal`); the lamp is apricot `signal`, not the snapshot's cyan, to stay in the magma palette (one place to change: `tubelight-navbar.tsx`). No new dependencies (`framer-motion`, `lucide-react`, `cn`).
 - **Limitations / follow-ups:** the tubelight's own `<md` styles (`w-full max-w-md`, `flex-1` items) are unused by `Navbar.tsx` but kept so the component stays generic. The phone menu does not highlight the current section (as the original). Not tested in Safari/Firefox, with a real screen reader, or on real touch devices.
+
+## Content model: Experience & Skills (data/index.ts)
+- **`Experience`** (`types/index.ts`): `id, role, organization, duration` required; **`location` and `type` are optional and rendered only when provided — never guess them** (the Datasoft intern role has `type: 'Internship'` from its title; OSS has neither, so its meta line is just the dates). Optional richer fields: `project`, `summary`, `responsibilities` (flat bullets), `groups` (`{title, points}` sub-headed bullet sets), `technologies`. A bullet is a string or `{label, text}` (rendered "**Label:** text"). The original teaching-assistant entry only uses `responsibilities` and renders as before.
+- **Order is reverse-chronological** (array order = display order): Datasoft NEXT (Oct 2026 – Present), OSS (Jul 2026 – Oct 2026), Undergraduate TA (Mar–Jun 2025). Add new roles at the top. Text was supplied by the owner and is checked verbatim in tests — edit wording only when asked.
+- **`skillGroups`** (7 categories, display order): Languages · Backend & APIs · Databases & Messaging · Frontend · Applied AI & LLMs · Vector DB / RAG · DevOps & Deployment. `FastAPI` and `Flask` were moved from DevOps & Deployment to Backend & APIs; `Streamlit`/`Gradio` deliberately left in DevOps & Deployment (owner's original grouping). Every item appears in exactly one category (tested: no duplicates, all 30 pre-existing items preserved). To add a skill, put it in the best-fit category; do not duplicate.
+- Terminal `skills` prints `skillGroups` as `Category: a, b, c` lines, so long categories wrap in the panel — expected.
+- Section intro copy ("…how I teach, collaborate, and build…", "…machine learning, retrieval systems, and product-oriented engineering.") was left unchanged and is slightly AI/ML-centric now.
 
 ## Hero Web Shot Button
 - **Component:** `components/ui/web-shot-button.tsx` (`WebShotButton`, also exported as `Component`), adapted from a 21st.dev/Layro component. **Used by:** `components/hero/ExploreProjectsButton.tsx` (client wrapper because `Hero.tsx` is a server component) → label "Explore projects →", does `router.push('/#projects')` (plain navigation, no web-sling transition). It is the hero's only CTA.
@@ -117,3 +124,6 @@ Geometry for 768–1920px: no overflow, pill never hits brand/utilities, label s
 ### Web Shot Button + transition-scope testing (Playwright + Chromium against `next start`)
 Hero: the 3 old CTAs gone, exactly one button; threads drawn only when the pointer is near (0 px at rest and far away), halo clicks inert, click/Enter/Space/touch work, focus ring, label contrast 5.4–6.0:1, no sideways scroll at 320–1920px with the halo active, reduced motion (no canvas, still works). Scope: 18 navigation cases checked by sampling the overlay every frame — animated for project card → case study, next/previous, "All projects", dock/menu/terminal "Projects" from a case study; NOT animated for certifications links, dock/menu/terminal to other sections, same-page hash jumps and the hero button; back/forward leave no overlay; double-click = one navigation; reduced motion = none.
 Testing lesson: `page.evaluate("window.x = promise")` AWAITS the promise — a "watch for an overlay" helper started that way finishes before the click and makes every "not animated" assertion vacuously pass. Use `void (...)`.
+
+### Experience / Skills content testing (Playwright + Chromium against `next start`)
+28 verbatim lines from the owner's text found on the rendered page; role order; no invented location/type for the new roles; existing TA entry unchanged; heading outline h2 > h3 > h4; all previous skills preserved, new ones added, no duplicates, FastAPI/Flask under Backend & APIs; terminal `skills` reads the same data; no overflow at 320/390/768/1440. Regressions rerun: scroll-spy (8 sections, hero, resize), routes/refresh/back-forward, phone menu, transition scope (18 cases). Tip: do NOT run `pkill -f "next start"` inline in a shell command — the command line itself matches and kills the shell; put it inside a script file. Keep each test call under ~4 minutes.

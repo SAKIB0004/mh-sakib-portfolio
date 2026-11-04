@@ -14,7 +14,7 @@ export default function ExploreProjectsButton() {
   return (
     <WebShotButton onClick={() => router.push('/#projects')}>
       Explore projects
-      <ArrowRight aria-hidden />
+      {/* <ArrowRight aria-hidden /> */}
     </WebShotButton>
   )
 }

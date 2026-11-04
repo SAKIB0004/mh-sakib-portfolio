@@ -290,6 +290,86 @@ export const projects: Project[] = [
 
 export const experience: Experience[] = [
   {
+    id: 'datasoft-next-intern',
+    role: 'Software Engineering Intern',
+    organization: 'Datasoft NEXT',
+    duration: 'October 2026 – Present',
+    type: 'Internship',
+    project: 'Remit365',
+    summary:
+      'Working on web application development using Python, Django, Django REST Framework, and React.',
+    responsibilities: [
+      {
+        label: 'Backend Development',
+        text: 'Implementing server-side functionality and application features using Python and Django.',
+      },
+      {
+        label: 'API Development',
+        text: 'Building RESTful APIs with Django REST Framework (DRF) to support frontend-backend communication.',
+      },
+      {
+        label: 'Frontend Development',
+        text: 'Developing and maintaining React components for interactive user interfaces.',
+      },
+      {
+        label: 'Team Collaboration',
+        text: 'Collaborating with the engineering team to implement features, debug issues, and maintain application functionality.',
+      },
+    ],
+    technologies: ['Python', 'Django', 'Django REST Framework', 'React', 'JavaScript', 'REST APIs'],
+  },
+  {
+    id: 'oss-junior-backend',
+    role: 'Junior Backend Developer',
+    organization: 'Offshore Staffing Solutions Ltd. (OSS)',
+    duration: 'July 2026 – October 2026',
+    summary:
+      'Contributed to the development of grocery management and employee management systems, focusing on backend APIs, database design, business logic, and microservice integration.',
+    groups: [
+      {
+        title: 'Grocery Management System',
+        points: [
+          'Developed RESTful APIs and backend business logic using Python and FastAPI, supporting CRUD operations, pagination, filtering, and search.',
+          'Designed and modified PostgreSQL schemas, integrated SQLAlchemy ORM, and managed database migrations with Alembic.',
+          'Implemented request validation and exception handling using Pydantic and FastAPI.',
+        ],
+      },
+      {
+        title: 'Employee Management System (EMS)',
+        points: [
+          'Developed backend APIs and business logic for employee management, attendance tracking, payroll processing, and shift management.',
+          'Redesigned the database schema, created ER diagrams, and defined table relationships, constraints, and indexes.',
+          'Authored Low-Level Design (LLD) and API design documentation.',
+          'Integrated the EMS microservice with RestaurantPOS through REST API calls.',
+          'Extended existing JWT authentication and Role-Based Access Control (RBAC) implementations and integrated Redis Pub/Sub for inter-component messaging.',
+        ],
+      },
+      {
+        title: 'Engineering Practices',
+        points: [
+          'Tested API endpoints using Postman and worked with Swagger/OpenAPI documentation.',
+          'Used Docker and Docker Compose for development environments and Git for version control and team collaboration.',
+        ],
+      },
+    ],
+    technologies: [
+      'Python',
+      'FastAPI',
+      'PostgreSQL',
+      'SQLAlchemy',
+      'Alembic',
+      'Pydantic',
+      'JWT',
+      'RBAC',
+      'Redis Pub/Sub',
+      'Docker',
+      'Docker Compose',
+      'Postman',
+      'Swagger/OpenAPI',
+      'Git',
+    ],
+  },
+  {
     id: 'uta-ewu',
     role: 'Undergraduate Teaching Assistant',
     organization: 'East West University',
@@ -747,7 +827,26 @@ export const inspirations: InspirationItem[] = [
 export const skillGroups = [
   {
     category: 'Languages',
-    items: ['Python', 'C', 'C++', 'Java', 'SQL'],
+    items: ['Python', 'JavaScript', 'C', 'C++', 'Java', 'SQL'],
+  },
+  {
+    category: 'Backend & APIs',
+    items: [
+      'Django',
+      'Django REST Framework',
+      'FastAPI',
+      'Flask',
+      'REST APIs',
+      'Pydantic',
+      'JWT',
+      'RBAC',
+      'Postman',
+      'Swagger/OpenAPI',
+    ],
+  },
+  {
+    category: 'Databases & Messaging',
+    items: ['PostgreSQL', 'SQLAlchemy', 'Alembic', 'Redis Pub/Sub'],
   },
   {
     category: 'Frontend',
@@ -772,7 +871,7 @@ export const skillGroups = [
   },
   {
     category: 'DevOps & Deployment',
-    items: ['FastAPI', 'Git', 'Docker', 'GitHub Actions', 'AWS ECR', 'Vercel', 'Streamlit', 'Flask', 'Gradio'],
+    items: ['Git', 'Docker', 'Docker Compose', 'GitHub Actions', 'AWS ECR', 'Vercel', 'Streamlit', 'Gradio'],
   },
 ] as const
 
