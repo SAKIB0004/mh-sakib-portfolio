@@ -11,6 +11,7 @@ import {
   suggest,
   type CommandName,
   type TerminalAction,
+  type TerminalData,
 } from '@/lib/terminal-commands'
 import { duration, ease } from '@/lib/motion'
 
@@ -48,7 +49,13 @@ function isTypingTarget(t: EventTarget | null): boolean {
   return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable
 }
 
-export default function TerminalProvider({ children }: { children: React.ReactNode }) {
+export default function TerminalProvider({
+  children,
+  data,
+}: {
+  children: React.ReactNode
+  data?: TerminalData
+}) {
   const [open, setOpen] = useState(false)
   const historyRef = useRef<string[]>([]) // survives close/reopen within the session
 
@@ -73,7 +80,7 @@ export default function TerminalProvider({ children }: { children: React.ReactNo
     <TerminalContext.Provider value={value}>
       {children}
       <AnimatePresence>
-        {open && <TerminalPanel onClose={() => setOpen(false)} historyRef={historyRef} />}
+        {open && <TerminalPanel onClose={() => setOpen(false)} historyRef={historyRef} data={data} />}
       </AnimatePresence>
     </TerminalContext.Provider>
   )
@@ -82,9 +89,11 @@ export default function TerminalProvider({ children }: { children: React.ReactNo
 function TerminalPanel({
   onClose,
   historyRef,
+  data,
 }: {
   onClose: () => void
   historyRef: React.MutableRefObject<string[]>
+  data?: TerminalData
 }) {
   const pathname = usePathname()
   const navigate = useWebNavigate()
@@ -155,7 +164,7 @@ function TerminalPanel({
     (raw: string) => {
       const text = raw.trim()
       if (!text) return
-      const result = runCommand(text)
+      const result = runCommand(text, data)
       historyRef.current = [...historyRef.current.filter((h) => h !== text), text].slice(-50)
       cursor.current = null
       setEntries((prev) => [
@@ -168,7 +177,7 @@ function TerminalPanel({
       setInput('')
       if (result.action) perform(result.action)
     },
-    [historyRef, perform]
+    [data, historyRef, perform]
   )
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -246,7 +255,7 @@ function TerminalPanel({
                 <p
                   key={i}
                   className={`whitespace-pre-wrap break-words ${
-                    en.kind === 'input' ? 'text-bone' : en.kind === 'error' ? 'text-heat-3' : 'text-dim'
+                    en.kind === 'input' ? 'text-bone' : en.kind === 'error' ? 'text-spidey' : 'text-dim'
                   }`}
                 >
                   {en.kind === 'input' ? <span aria-hidden className="mr-2 text-signal">&gt;</span> : null}
@@ -277,7 +286,7 @@ function TerminalPanel({
           ))}
         </ul>
 
-        <div className="flex items-center gap-3 border-t border-line py-2">
+        <div className="flex items-center gap-3 border-t border-line py-3">
           <label htmlFor="terminal-input" className="sr-only">
             Terminal command
           </label>
@@ -301,7 +310,7 @@ function TerminalPanel({
             enterKeyHint="go"
             maxLength={120}
             placeholder='try "help"'
-            className="min-h-[44px] w-full bg-transparent font-mono text-[0.9rem] text-bone placeholder:text-dim/60 focus:outline-none"
+            className="min-h-[44px] w-full rounded-[3px] bg-transparent px-1.5 font-mono text-[0.9rem] text-bone placeholder:text-dim/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-signal"
           />
         </div>
       </div>

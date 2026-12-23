@@ -3,24 +3,24 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ */
-/* Tokens — magma colormap (saliency-map palette)                      */
-/* ------------------------------------------------------------------ */
+/* Tokens — mineral off-white, pine ink, emerald accent, copper tertiary */
 :root {
-  --ink: 11 8 24;            /* #0B0818 page ground          */
-  --ink-raised: 19 15 38;    /* #130F26 raised surfaces      */
-  --line: 46 40 78;          /* #2E284E hairlines            */
-  --bone: 243 238 231;       /* #F3EEE7 primary text         */
-  --dim: 172 167 196;        /* #ACA7C4 secondary text (AA)  */
-  --signal: 254 159 109;     /* #FE9F6D interactive accent   */
-  --spidey: 229 56 79;       /* #E5384F web-transition anchor (use sparingly) */
+  --ink: 245 246 243;        /* #F5F6F3 page ground (off-white) */
+  --ink-raised: 255 255 255; /* #FFFFFF raised surfaces         */
+  --line: 220 224 216;       /* #DCE0D8 hairlines               */
+  --bone: 30 45 38;          /* #1E2D26 primary text (pine ink) */
+  --dim: 86 102 94;          /* #56665E secondary text (AA)     */
+  --signal: 15 118 110;      /* #0F766E interactive accent      */
+  --tertiary: 180 83 9;      /* #B45309 copper tertiary         */
+  --spidey: 190 18 60;       /* #BE123C web-transition anchor   */
 
-  --heat-1: 59 15 112;       /* #3B0F70 */
-  --heat-2: 140 41 129;      /* #8C2981 */
-  --heat-3: 240 98 125;      /* #F0627D */
-  --heat-4: 254 159 109;     /* #FE9F6D */
-  --heat-5: 252 253 191;     /* #FCFDBF */
+  --heat-1: 240 253 250;     /* #F0FDFA */
+  --heat-2: 153 246 228;     /* #99F6E4 */
+  --heat-3: 15 118 110;      /* #0F766E */
+  --heat-4: 180 83 9;        /* #B45309 */
+  --heat-5: 254 215 170;     /* #FED7AA */
 
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 /* ------------------------------------------------------------------ */
@@ -45,9 +45,17 @@ body {
   overflow-x: clip;
 }
 
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 ::selection {
-  background: rgb(var(--heat-3) / 0.85);
-  color: rgb(var(--ink));
+  background: rgb(var(--signal) / 0.18);
+  color: rgb(var(--bone));
 }
 
 /* Visible keyboard focus, everywhere */
@@ -65,13 +73,12 @@ body {
   .stretch-normal { font-stretch: 100%; }
   .tabular { font-variant-numeric: tabular-nums lining-nums; }
 
-  /* Heat-gradient text, used on hover/focus of titles */
+  /* Accent-gradient text, used on hover/focus of titles */
   .heat-text {
     background-image: linear-gradient(
       100deg,
-      rgb(var(--heat-5)) 0%,
-      rgb(var(--heat-4)) 35%,
-      rgb(var(--heat-3)) 100%
+      rgb(var(--signal)) 0%,
+      rgb(var(--tertiary)) 100%
     );
     -webkit-background-clip: text;
     background-clip: text;
@@ -90,13 +97,12 @@ body {
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 
-/* Hero: heat spot painted over a duplicate of the name (see SaliencyName) */
+/* Hero: cobalt/amber spot painted over a duplicate of the name (see SaliencyName) */
 .saliency-layer {
   background-image: radial-gradient(
     circle clamp(150px, 20vw, 320px) at var(--mx, 70%) var(--my, 40%),
-    rgb(var(--heat-5)) 0%,
-    rgb(var(--heat-4)) 24%,
-    rgb(var(--heat-3)) 52%,
+    rgb(var(--signal)) 0%,
+    rgb(var(--tertiary)) 48%,
     transparent 100%
   );
   -webkit-background-clip: text;
@@ -120,4 +126,34 @@ body {
 /* Without JS, never leave revealed content hidden */
 @media (scripting: none) {
   [data-reveal] { transform: none !important; opacity: 1 !important; }
+}
+
+/* Clean print layout for recruiters saving to PDF */
+@media print {
+  header,
+  nav[aria-label="Primary"],
+  [data-web-transition],
+  button[aria-label="Toggle terminal mode"],
+  button[aria-label="Terminal mode"],
+  button[aria-label="Copy email address"],
+  button[aria-label="Email copied"] {
+    display: none !important;
+  }
+
+  body,
+  footer {
+    background: #ffffff !important;
+    color: #111111 !important;
+    backdrop-filter: none !important;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: none !important;
+  }
+
+  section {
+    break-inside: avoid;
+    padding-top: 2rem !important;
+  }
 }

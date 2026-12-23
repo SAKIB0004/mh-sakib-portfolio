@@ -5,23 +5,26 @@ import { ArrowUpRight, CheckCircle, Download, Send } from 'lucide-react'
 import Section from '@/components/ui/Section'
 import Magnetic from '@/components/motion/Magnetic'
 import { buttonClasses } from '@/components/ui/Button'
-import { siteConfig } from '@/data'
-
-const links = [
-  { name: 'Email', href: `mailto:${siteConfig.email}`, value: siteConfig.email },
-  { name: 'GitHub', href: siteConfig.github, value: '@SAKIB0004' },
-  { name: 'LinkedIn', href: siteConfig.linkedin, value: 'mhsakib0004' },
-  { name: 'Kaggle', href: siteConfig.kaggle, value: 'mhsakib4' },
-  { name: 'Codeforces', href: siteConfig.codeforces, value: 'Pupil, 1255' },
-  { name: 'CodeChef', href: siteConfig.codechef, value: '2★, 1535' },
-]
+import { siteConfig as defaultSite } from '@/data'
+import type { SiteConfig } from '@/types/content'
 
 type FormState = 'idle' | 'loading' | 'success' | 'error'
 
 const field =
-  'w-full rounded-[4px] border border-line bg-ink-raised px-4 py-3.5 font-body text-bone placeholder:text-dim/60 transition-colors hover:border-dim/50 focus:border-signal focus:outline-none focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60'
+  'w-full rounded-[4px] border border-line bg-ink-raised px-4 py-3.5 font-body text-bone placeholder:text-dim/80 transition-colors hover:border-dim/50 focus:border-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:cursor-not-allowed disabled:opacity-60'
 
-export default function Contact() {
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+export default function Contact({ site = defaultSite }: { site?: SiteConfig }) {
+  const siteConfig = site
+  const links = [
+    { name: 'Email', href: `mailto:${siteConfig.email}`, value: siteConfig.email },
+    { name: 'GitHub', href: siteConfig.github, value: siteConfig.socialLabels.github },
+    { name: 'LinkedIn', href: siteConfig.linkedin, value: siteConfig.socialLabels.linkedin },
+    { name: 'Kaggle', href: siteConfig.kaggle, value: siteConfig.socialLabels.kaggle },
+    { name: 'Codeforces', href: siteConfig.codeforces, value: siteConfig.socialLabels.codeforces },
+    { name: 'CodeChef', href: siteConfig.codechef, value: siteConfig.socialLabels.codechef },
+  ].filter((l) => Boolean(l.href))
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
   const [state, setState] = useState<FormState>('idle')
   const [error, setError] = useState('')
@@ -48,6 +51,7 @@ export default function Contact() {
 
     if (!formData.name.trim()) return fail('Please enter your name.')
     if (!formData.email.trim()) return fail('Please enter your email.')
+    if (!EMAIL_RE.test(formData.email.trim())) return fail('Please enter a valid email address.')
     if (!formData.message.trim()) return fail('Please enter your message.')
 
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
@@ -74,7 +78,7 @@ export default function Contact() {
       })
       const data = await response.json()
 
-      if (!response.ok) return fail(data.message || 'Failed to send message.')
+      if (!response.ok || !data.success) return fail(data.message || 'Failed to send message.')
 
       setState('success')
       setFormData({ name: '', email: '', subject: '', message: '' })
@@ -92,6 +96,12 @@ export default function Contact() {
       title="Let’s build together"
       intro="Whether it’s a team, a project, or a research problem, I’m open to meaningful technical collaboration."
     >
+      {siteConfig.availableForWork && siteConfig.availabilityText && (
+        <p className="mb-4 flex items-center gap-2.5 text-small text-dim">
+          <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-tertiary" />
+          <span>{siteConfig.availabilityText}</span>
+        </p>
+      )}
       <a
         href={`mailto:${siteConfig.email}`}
         className="inline-block break-all font-display text-heading font-semibold stretch-condensed text-bone underline decoration-line decoration-2 underline-offset-[0.3em] transition-colors hover:text-signal hover:decoration-signal sm:break-normal"
@@ -107,26 +117,26 @@ export default function Contact() {
               <label htmlFor="name" className="mb-2 block text-small text-bone">
                 Name <span className="text-dim">(required)</span>
               </label>
-              <input id="name" name="name" type="text" autoComplete="name" required value={formData.name} onChange={handleChange} disabled={loading} className={field} />
+              <input id="name" name="name" type="text" autoComplete="name" maxLength={100} required value={formData.name} onChange={handleChange} disabled={loading} className={field} />
             </div>
             <div>
               <label htmlFor="email" className="mb-2 block text-small text-bone">
                 Email <span className="text-dim">(required)</span>
               </label>
-              <input id="email" name="email" type="email" autoComplete="email" required value={formData.email} onChange={handleChange} disabled={loading} className={field} />
+              <input id="email" name="email" type="email" autoComplete="email" maxLength={254} required value={formData.email} onChange={handleChange} disabled={loading} className={field} />
             </div>
           </div>
           <div>
             <label htmlFor="subject" className="mb-2 block text-small text-bone">
               Subject <span className="text-dim">(optional)</span>
             </label>
-            <input id="subject" name="subject" type="text" value={formData.subject} onChange={handleChange} disabled={loading} className={field} />
+            <input id="subject" name="subject" type="text" maxLength={150} value={formData.subject} onChange={handleChange} disabled={loading} className={field} />
           </div>
           <div>
             <label htmlFor="message" className="mb-2 block text-small text-bone">
               Message <span className="text-dim">(required)</span>
             </label>
-            <textarea id="message" name="message" rows={6} required value={formData.message} onChange={handleChange} disabled={loading} className={`${field} resize-y`} />
+            <textarea id="message" name="message" rows={6} maxLength={2000} required value={formData.message} onChange={handleChange} disabled={loading} className={`${field} resize-y`} />
           </div>
 
           <div className="flex flex-wrap items-center gap-5">
@@ -145,7 +155,7 @@ export default function Contact() {
                 </p>
               )}
               {state === 'error' && (
-                <p role="alert" className="text-heat-3">
+                <p role="alert" className="text-spidey">
                   {error}
                 </p>
               )}

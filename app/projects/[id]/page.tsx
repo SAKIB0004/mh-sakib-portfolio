@@ -2,19 +2,23 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { projects, categoryLabels } from '@/data'
-import { getAdjacent, getProject, splitTitle } from '@/lib/projects'
+import { projects as staticProjects, categoryLabels } from '@/data'
+import { getContent } from '@/lib/content'
+import { splitTitle } from '@/lib/projects'
 import HeatField from '@/components/ui/HeatField'
 import ProjectLinks from '@/components/projects/ProjectLinks'
+
+export const dynamicParams = true
 
 type Params = { id: string }
 
 export function generateStaticParams(): Params[] {
-  return projects.map((p) => ({ id: p.id }))
+  return staticProjects.map((p) => ({ id: p.id }))
 }
 
-export function generateMetadata({ params }: { params: Params }): Metadata {
-  const project = getProject(params.id)
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { projects } = await getContent()
+  const project = projects.find((p) => p.id === params.id)
   if (!project) return {}
   return {
     title: splitTitle(project.title).name,
@@ -24,11 +28,15 @@ export function generateMetadata({ params }: { params: Params }): Metadata {
   }
 }
 
-export default function ProjectPage({ params }: { params: Params }) {
-  const project = getProject(params.id)
+export default async function ProjectPage({ params }: { params: Params }) {
+  const { projects } = await getContent()
+  const index = projects.findIndex((p) => p.id === params.id)
+  const project = index >= 0 ? projects[index] : undefined
   if (!project) notFound()
+
   const { name, subtitle } = splitTitle(project.title)
-  const { prev, next } = getAdjacent(project.id)
+  const prev = index > 0 ? projects[index - 1] : undefined
+  const next = index < projects.length - 1 ? projects[index + 1] : undefined
 
   return (
     <main id="main" className="px-5 pb-8 pt-32 sm:px-8 lg:px-12">
@@ -76,8 +84,8 @@ export default function ProjectPage({ params }: { params: Params }) {
               What it does
             </h2>
             <ul className="mt-4 max-w-[56ch] list-disc space-y-3 pl-5 text-dim marker:text-line">
-              {project.features.map((f) => (
-                <li key={f}>{f}</li>
+              {project.features.map((f, idx) => (
+                <li key={`${f}-${idx}`}>{f}</li>
               ))}
             </ul>
           </section>
@@ -87,8 +95,8 @@ export default function ProjectPage({ params }: { params: Params }) {
               Stack
             </h2>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
-              {project.tech.map((t) => (
-                <li key={t} className="font-display text-lead font-medium text-bone">
+              {project.tech.map((t, idx) => (
+                <li key={`${t}-${idx}`} className="font-display text-lead font-medium text-bone">
                   {t}
                 </li>
               ))}

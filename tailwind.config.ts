@@ -24,6 +24,7 @@ const config: Config = {
         bone: channel('bone'),
         dim: channel('dim'),
         signal: channel('signal'),
+        tertiary: channel('tertiary'),
         spidey: channel('spidey'),
         heat: {
           1: channel('heat-1'),
@@ -43,7 +44,7 @@ const config: Config = {
         small: ['0.9375rem', { lineHeight: '1.55' }],
       },
       spacing: {
-        section: 'clamp(5rem, 11vw, 9rem)',
+        section: 'clamp(2.5rem, 5vw, 4rem)',
       },
       maxWidth: { page: '88rem' },
       transitionTimingFunction: {

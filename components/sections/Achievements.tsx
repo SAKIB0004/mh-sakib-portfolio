@@ -1,8 +1,13 @@
 import { ArrowUpRight } from 'lucide-react'
 import Section from '@/components/ui/Section'
-import { achievements } from '@/data'
+import { achievements as defaultAchievements } from '@/data'
+import type { Achievement } from '@/types'
 
-export default function Achievements() {
+export default function Achievements({
+  items = defaultAchievements,
+}: {
+  items?: Achievement[]
+}) {
   return (
     <Section
       id="achievements"
@@ -10,7 +15,7 @@ export default function Achievements() {
       intro="A record of competitive, academic, and research recognition earned through consistency and performance."
     >
       <ul className="divide-y divide-line border-y border-line">
-        {achievements.map((a) => (
+        {items.map((a) => (
           <li key={a.id} className="grid gap-2 py-7 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-8">
             <p className="text-small text-dim tabular sm:pt-2">{a.year}</p>
             <div>

@@ -27,7 +27,7 @@ export default function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={cn('px-5 sm:px-8 lg:px-12 pt-section', className)}
+      className={cn('mt-section scroll-mt-24 px-5 sm:px-8 lg:px-12', className)}
     >
       <div className="mx-auto grid max-w-page gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:gap-12 lg:pt-14">
         <header

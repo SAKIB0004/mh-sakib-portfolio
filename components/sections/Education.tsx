@@ -1,7 +1,12 @@
 import Section from '@/components/ui/Section'
-import { education } from '@/data'
+import { education as defaultEducation } from '@/data'
+import type { Education as EducationItem } from '@/types'
 
-export default function Education() {
+export default function Education({
+  items = defaultEducation,
+}: {
+  items?: EducationItem[]
+}) {
   return (
     <Section
       id="education"
@@ -10,7 +15,7 @@ export default function Education() {
     >
       {/* A real sequence in time, so a timeline is the right structure */}
       <ol className="relative ml-1 border-l border-line">
-        {education.map((edu) => (
+        {items.map((edu) => (
           <li key={edu.id} className="relative pb-12 pl-8 last:pb-0">
             <span
               aria-hidden

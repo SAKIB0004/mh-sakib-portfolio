@@ -34,6 +34,7 @@ export default function InteractiveCardGallery({ cards, label, className }: Inte
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
   const [isMobile, setIsMobile] = useState(false)
   const stageRef = useRef<HTMLDivElement>(null)
+  const dragStartX = useRef<number | null>(null)
   const reduce = useReducedMotion()
 
   useEffect(() => {
@@ -50,6 +51,17 @@ export default function InteractiveCardGallery({ cards, label, className }: Inte
     if (reduce || e.pointerType === 'touch' || !stageRef.current) return
     const r = stageRef.current.getBoundingClientRect()
     setTilt({ x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 })
+  }
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    dragStartX.current = e.clientX
+  }
+
+  const onPointerUp = (e: React.PointerEvent) => {
+    if (dragStartX.current === null) return
+    const delta = e.clientX - dragStartX.current
+    dragStartX.current = null
+    if (Math.abs(delta) > 40) go(active + (delta < 0 ? 1 : -1))
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -90,8 +102,14 @@ export default function InteractiveCardGallery({ cards, label, className }: Inte
       <div
         ref={stageRef}
         onPointerMove={onPointerMove}
-        onPointerLeave={() => setTilt({ x: 0, y: 0 })}
-        className="relative mx-auto flex h-[26rem] w-full max-w-3xl items-center justify-center overflow-hidden sm:h-[30rem]"
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => { dragStartX.current = null }}
+        onPointerLeave={() => {
+          dragStartX.current = null
+          setTilt({ x: 0, y: 0 })
+        }}
+        className="relative mx-auto flex h-[26rem] w-full max-w-3xl touch-pan-y items-center justify-center overflow-hidden sm:h-[30rem]"
       >
         {cards.map((card, index) => {
           const isActive = index === active

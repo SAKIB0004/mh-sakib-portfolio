@@ -53,18 +53,17 @@ export default function HeatField({
       <defs>
         {items.map((_, i) => (
           <radialGradient key={i} id={`${uid}-${i}`}>
-            <stop offset="0%" stopColor="rgb(252 253 191)" />
-            <stop offset="22%" stopColor="rgb(254 159 109)" />
-            <stop offset="48%" stopColor="rgb(222 73 104)" />
-            <stop offset="74%" stopColor="rgb(140 41 129)" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="rgb(59 15 112)" stopOpacity="0" />
+            <stop offset="0%" stopColor="rgb(254 215 170)" />
+            <stop offset="28%" stopColor="rgb(180 83 9)" stopOpacity="0.82" />
+            <stop offset="64%" stopColor="rgb(15 118 110)" stopOpacity="0.72" />
+            <stop offset="100%" stopColor="rgb(240 253 250)" stopOpacity="0" />
           </radialGradient>
         ))}
         <pattern id={`${uid}-grid`} width="5" height="5" patternUnits="userSpaceOnUse">
-          <path d="M5 0H0V5" fill="none" stroke="rgb(243 238 231)" strokeOpacity="0.06" strokeWidth="0.2" />
+          <path d="M5 0H0V5" fill="none" stroke="rgb(30 45 38)" strokeOpacity="0.07" strokeWidth="0.2" />
         </pattern>
       </defs>
-      <rect width="100" height="100" fill="rgb(19 15 38)" />
+      <rect width="100" height="100" fill="rgb(240 253 250)" />
       {items.map((b, i) => (
         <circle key={i} cx={b.cx} cy={b.cy} r={b.r} opacity={b.o} fill={`url(#${uid}-${i})`} />
       ))}

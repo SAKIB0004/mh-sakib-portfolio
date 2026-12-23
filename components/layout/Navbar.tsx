@@ -19,7 +19,8 @@ import {
   X,
   type LucideIcon,
 } from 'lucide-react'
-import { navLinks, siteConfig } from '@/data'
+import { navLinks, siteConfig as defaultSite } from '@/data'
+import type { SiteConfig } from '@/types/content'
 import { duration, ease, stagger } from '@/lib/motion'
 import { TubelightNavbar, type TubelightItem } from '@/components/ui/tubelight-navbar'
 import TerminalToggle from '@/components/terminal/TerminalToggle'
@@ -58,7 +59,8 @@ const DESKTOP_QUERY = '(min-width: 768px)'
  *  - phones (<768px): NO tubelight; a hamburger opens a full-screen dropdown menu instead.
  * Section links come from `navLinks` in data/ (single source of truth for both).
  */
-export default function Navbar() {
+export default function Navbar({ site = defaultSite }: { site?: SiteConfig }) {
+  const siteConfig = site
   const pathname = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -72,7 +74,7 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Mobile menu: lock scroll, close on Escape, move focus in
+  // Mobile menu: lock scroll, close on Escape, trap focus inside toggle + drawer
   useEffect(() => {
     if (!open) return
     const prev = document.body.style.overflow
@@ -82,6 +84,25 @@ export default function Navbar() {
       if (e.key === 'Escape') {
         setOpen(false)
         toggleRef.current?.focus()
+        return
+      }
+      if (e.key !== 'Tab') return
+      const menu = document.getElementById('mobile-menu')
+      if (!menu) return
+      const menuFocusable = Array.from(
+        menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      )
+      const focusables = toggleRef.current ? [toggleRef.current, ...menuFocusable] : menuFocusable
+      if (!focusables.length) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      const active = document.activeElement
+      if (e.shiftKey && (active === first || !focusables.includes(active as HTMLElement))) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (active === last || !focusables.includes(active as HTMLElement))) {
+        e.preventDefault()
+        first.focus()
       }
     }
     window.addEventListener('keydown', onKey)
@@ -119,7 +140,7 @@ export default function Navbar() {
     <>
       <a
         href="#main"
-        className="sr-only-focusable fixed left-4 top-4 z-[70] rounded-[4px] bg-signal px-4 py-2 font-display text-sm font-semibold text-ink"
+        className="sr-only-focusable fixed left-4 top-4 z-[70] rounded-[4px] bg-signal px-4 py-2 font-display text-sm font-semibold text-white"
       >
         Skip to content
       </a>

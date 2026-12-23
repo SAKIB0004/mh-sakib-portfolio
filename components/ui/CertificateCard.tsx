@@ -17,7 +17,7 @@ export function formatIssueDate(issueDate: string) {
 export default function CertificateCard({ cert }: { cert: Certification }) {
   return (
     <article className="group flex h-full flex-col">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] bg-ink-raised">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[4px] border border-line bg-ink-raised transition-colors duration-200 group-hover:border-signal/50">
         <Image
           src={cert.image}
           alt={`Certificate: ${cert.title}`}
@@ -48,7 +48,7 @@ export default function CertificateCard({ cert }: { cert: Certification }) {
             href={cert.verifyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-auto inline-flex min-h-[44px] items-center gap-2 pt-3 text-small text-signal transition-colors hover:text-heat-5"
+            className="mt-auto inline-flex min-h-[44px] items-center gap-2 pt-3 text-small text-signal transition-colors hover:text-tertiary"
           >
             Verify credential <ExternalLink size={14} aria-hidden />
             <span className="sr-only">for {cert.title} (opens in a new tab)</span>

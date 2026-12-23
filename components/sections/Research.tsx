@@ -1,8 +1,13 @@
-import { ChevronDown } from 'lucide-react'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import Section from '@/components/ui/Section'
-import { publications } from '@/data'
+import { publications as defaultPublications } from '@/data'
+import type { Publication } from '@/types'
 
-export default function Research() {
+export default function Research({
+  items = defaultPublications,
+}: {
+  items?: Publication[]
+}) {
   return (
     <Section
       id="research"
@@ -10,7 +15,7 @@ export default function Research() {
       intro="Papers and ongoing work that turn technical questions into structured investigation and measurable contribution."
     >
       <ul className="divide-y divide-line border-y border-line">
-        {publications.map((pub, i) => {
+        {items.map((pub, i) => {
           const accepted = pub.status.startsWith('Accepted')
           return (
             <li key={pub.id}>
@@ -21,8 +26,8 @@ export default function Research() {
                     <p className="flex items-center gap-2.5 text-small text-dim">
                       <span
                         aria-hidden
-                        className={`h-2 w-2 rounded-full ${
-                          accepted ? 'bg-signal' : 'border border-dim'
+                        className={`h-2 w-2 shrink-0 rounded-full ${
+                          accepted ? 'bg-signal' : 'bg-tertiary/75'
                         }`}
                       />
                       {pub.status}
@@ -46,6 +51,18 @@ export default function Research() {
                   <p className="text-small text-dim">
                     <span className="text-bone">Methods:</span> {pub.tech.join(', ')}
                   </p>
+                  {(pub.link || pub.doi) && (
+                    <a
+                      href={pub.link || `https://doi.org/${pub.doi}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-small font-medium text-signal transition-colors hover:text-tertiary"
+                    >
+                      {pub.doi ? `DOI: ${pub.doi}` : 'Read paper'}
+                      <ArrowUpRight size={15} aria-hidden />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
                 </div>
               </details>
             </li>

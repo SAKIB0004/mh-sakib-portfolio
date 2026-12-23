@@ -1,48 +1,49 @@
-import { siteConfig } from '@/data'
+import { heroContent as defaultHero, siteConfig as defaultSite } from '@/data'
+import type { HeroContent, SiteConfig } from '@/types/content'
 import SaliencyName from './SaliencyName'
 import ExploreProjectsButton from './ExploreProjectsButton'
 
-const facts = [
-  { value: '700+', label: 'problems solved' },
-  { value: '3', label: 'research works' },
-  { value: '3.68', label: 'CGPA, B.Sc. CSE' },
-]
-
-export default function Hero() {
+export default function Hero({
+  site = defaultSite,
+  hero = defaultHero,
+}: {
+  site?: SiteConfig
+  hero?: HeroContent
+}) {
   return (
     <section
       aria-label="Introduction"
-      className="relative flex min-h-[100svh] flex-col justify-end overflow-x-clip px-5 pb-10 pt-32 sm:px-8 lg:px-12"
+      className="relative flex flex-col justify-start overflow-x-clip px-5 pb-0 pt-20 sm:px-8 lg:px-12"
     >
       <div className="mx-auto w-full max-w-page">
-        <p className="mb-6 max-w-[36ch] font-body text-lead italic text-dim">{siteConfig.title}</p>
+        <p className="mb-2 max-w-[36ch] font-body text-lead italic text-tertiary">
+          {site.title}
+        </p>
 
-        <SaliencyName lines={['Mahmudul Haque', 'Sakib']} />
+        <SaliencyName lines={hero.nameLines} />
 
-        <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:items-end">
-          <p className="max-w-[38ch] font-body text-lead text-bone lg:col-span-7">
-            {siteConfig.tagline}
-          </p>
-          <div className="flex lg:col-span-5 lg:justify-end">
-            <ExploreProjectsButton />
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-col gap-6 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <dl className="flex gap-8 sm:gap-12">
-            {facts.map((f) => (
-              <div key={f.label} className="flex flex-col-reverse">
-                <dt className="text-small text-dim">{f.label}</dt>
-                <dd className="font-display text-heading font-semibold tabular text-bone">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
-          {siteConfig.availableForWork && (
-            <p className="flex items-center gap-3 text-small text-dim">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-signal" />
-              Available for AI/ML roles and research collaborations
+        <div className="mt-6 grid gap-6 lg:mt-6 lg:grid-cols-12 lg:items-end">
+          <div className="space-y-4 lg:col-span-7">
+            <p className="max-w-[48ch] font-body text-lead text-bone">
+              {site.tagline}
             </p>
-          )}
+            {hero.facts.length > 0 && (
+              <dl className="flex max-w-[48ch] flex-wrap gap-x-8 gap-y-3 border-t border-line pt-3">
+                {hero.facts.map((f, idx) => (
+                  <div key={`${f.label}-${idx}`} className="flex flex-col-reverse">
+                    <dt className="text-small text-dim">{f.label}</dt>
+                    <dd className="font-display text-heading font-semibold tabular text-bone">
+                      {f.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-2.5 lg:col-span-5 lg:items-end">
+            <ExploreProjectsButton label={hero.ctaLabel} />
+          </div>
         </div>
       </div>
     </section>

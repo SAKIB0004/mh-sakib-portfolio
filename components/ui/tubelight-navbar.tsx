@@ -88,14 +88,13 @@ export function TubelightNavbar({ items, className }: TubelightNavbarProps) {
                         className="absolute inset-0 rounded-full bg-signal/10"
                         transition={spring}
                       />
-                      {/* The lamp: a bright bar on the item's top edge with a soft halo */}
+                      {/* The lamp: a crisp bar seated cleanly at the top edge of the active item */}
                       <motion.span
                         aria-hidden
                         layoutId="tubelight-lamp"
-                        className="absolute inset-x-0 -top-2 mx-auto h-1 w-8 rounded-full bg-signal"
+                        className="absolute inset-x-0 top-0 mx-auto h-[3px] w-7 rounded-full bg-signal"
                         transition={spring}
                       >
-                        <span className="absolute -inset-2 rounded-full bg-signal/25 blur-md" />
                         <span className="absolute -inset-1 rounded-full bg-signal/25 blur-sm" />
                       </motion.span>
                     </>

@@ -59,12 +59,12 @@ const SIZES = {
   lg: 'h-14 px-8 text-[16px]',
 }
 
-/** Default tint: a saturated red (white label passes AA on it). */
-const RED = '#D4202C'
+/** Default tint: deep emerald (white label passes AA on it). */
+const DEFAULT_TINT = '#0F766E'
 
-/* Glass (dark values): clear body, bright top rim, soft inner shade, frosted backdrop. */
+/* Glass (light-ground values): clear body, bright top rim, soft outer depth. */
 const GLASS =
-  'bg-white/[0.05] text-bone backdrop-blur-md backdrop-saturate-150 ring-1 ring-inset ring-white/20 shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_-12px_18px_-10px_rgb(0_0_0/0.5),inset_0_10px_16px_-8px_rgb(255_255_255/0.08),0_12px_28px_-12px_rgb(0_0_0/0.7)]'
+  'bg-white/70 text-bone backdrop-blur-md backdrop-saturate-150 ring-1 ring-inset ring-black/10 shadow-[inset_0_1px_0_rgb(255_255_255/0.8),0_10px_24px_-12px_rgb(30_45_38/0.35)]'
 
 const SEGS = 16
 const SPREAD = 17
@@ -103,7 +103,7 @@ export const WebShotButton = React.forwardRef<HTMLButtonElement, WebShotButtonPr
     [ref]
   )
 
-  const tone = color === 'clear' ? undefined : color ?? RED
+  const tone = color === 'clear' ? undefined : color ?? DEFAULT_TINT
   const light = tone ? lightness(tone) > 0.62 : false
 
   React.useEffect(() => {
@@ -365,5 +365,3 @@ export const WebShotButton = React.forwardRef<HTMLButtonElement, WebShotButtonPr
     </span>
   )
 })
-
-export { WebShotButton as Component }

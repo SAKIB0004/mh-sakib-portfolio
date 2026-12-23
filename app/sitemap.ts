@@ -1,13 +1,14 @@
 import type { MetadataRoute } from 'next'
-import { projects, siteConfig } from '@/data'
+import { getContent } from '@/lib/content'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { site, projects } = await getContent()
   const now = new Date()
   return [
-    { url: siteConfig.url, lastModified: now, priority: 1 },
-    { url: `${siteConfig.url}/certifications`, lastModified: now, priority: 0.6 },
+    { url: site.url, lastModified: now, priority: 1 },
+    { url: `${site.url}/certifications`, lastModified: now, priority: 0.6 },
     ...projects.map((p) => ({
-      url: `${siteConfig.url}/projects/${p.id}`,
+      url: `${site.url}/projects/${p.id}`,
       lastModified: now,
       priority: 0.7,
     })),

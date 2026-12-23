@@ -2,16 +2,21 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import CertificateCard from '@/components/ui/CertificateCard'
-import { certifications } from '@/data'
+import { getContent } from '@/lib/content'
 import { buttonClasses } from '@/components/ui/Button'
 
-export const metadata: Metadata = {
-  title: 'All certifications',
-  description: `All ${certifications.length} verified certifications covering RAG, agentic AI, vector databases, and machine learning.`,
-  alternates: { canonical: '/certifications' },
+export async function generateMetadata(): Promise<Metadata> {
+  const { certifications } = await getContent()
+  return {
+    title: 'All certifications',
+    description: `All ${certifications.length} verified certifications covering RAG, agentic AI, vector databases, and machine learning.`,
+    alternates: { canonical: '/certifications' },
+  }
 }
 
-export default function CertificationsPage() {
+export default async function CertificationsPage() {
+  const { certifications } = await getContent()
+
   return (
     <main id="main" className="px-5 pb-8 pt-32 sm:px-8 lg:px-12">
       <div className="mx-auto max-w-page">

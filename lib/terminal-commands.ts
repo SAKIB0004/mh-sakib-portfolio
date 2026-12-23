@@ -1,5 +1,12 @@
-import { categoryLabels, projects, siteConfig, skillGroups } from '@/data'
+import { categoryLabels, projects as defaultProjects, siteConfig as defaultSite, skillGroups as defaultSkillGroups } from '@/data'
 import { splitTitle } from '@/lib/projects'
+import type { Project, SiteConfig, SkillGroup } from '@/types/content'
+
+export interface TerminalData {
+  site: SiteConfig
+  projects: Project[]
+  skillGroups: SkillGroup[]
+}
 
 /**
  * Terminal Mode command parser.
@@ -90,7 +97,10 @@ function safeUrl(url: string | undefined): string | undefined {
   }
 }
 
-export function runCommand(input: string): CommandResult {
+export function runCommand(input: string, data?: TerminalData): CommandResult {
+  const siteConfig = data?.site ?? defaultSite
+  const projects = data?.projects ?? defaultProjects
+  const skillGroups = data?.skillGroups ?? defaultSkillGroups
   const word = input.trim().toLowerCase().split(/\s+/)[0] ?? ''
   if (!word) return { lines: [] }
 

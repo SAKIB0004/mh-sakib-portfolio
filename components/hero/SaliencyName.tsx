@@ -101,7 +101,7 @@ export default function SaliencyName({ lines }: { lines: string[] }) {
     <div className="relative">
       <h1 ref={h1Ref} className={`${type} flow-root text-bone`}>
         {lines.map((line, i) => (
-          <span key={line} className={lineBox}>
+          <span key={`${line}-${i}`} className={lineBox}>
             <motion.span
               data-reveal
               className="block"
@@ -124,8 +124,8 @@ export default function SaliencyName({ lines }: { lines: string[] }) {
           ready ? 'opacity-100' : 'opacity-0'
         }`}
       >
-        {lines.map((line) => (
-          <span key={line} className={lineBox}>
+        {lines.map((line, i) => (
+          <span key={`${line}-${i}`} className={lineBox}>
             <span className="block">{line}</span>
           </span>
         ))}

@@ -3,14 +3,14 @@ import { ArrowUpRight, Plus } from 'lucide-react'
 import Section from '@/components/ui/Section'
 import HeatField from '@/components/ui/HeatField'
 import ProjectLinks from '@/components/projects/ProjectLinks'
-import { categoryLabels } from '@/data'
-import { additionalProjects, featuredProjects, splitTitle } from '@/lib/projects'
+import { categoryLabels, projects as defaultProjects } from '@/data'
+import { splitTitle } from '@/lib/projects'
 import type { Project } from '@/types'
 
 function FeaturedRow({ project }: { project: Project }) {
   const { name, subtitle } = splitTitle(project.title)
   return (
-    <article className="group relative grid gap-6 border-t border-line py-9 transition-colors duration-300 focus-within:bg-ink-raised/60 hover:bg-ink-raised/60 sm:-mx-4 sm:px-4 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
+    <article className="group relative grid gap-6 border-t border-line py-9 transition-colors duration-200 first:border-t-0 first:pt-0 focus-within:bg-ink-raised hover:bg-ink-raised sm:-mx-4 sm:rounded-[4px] sm:px-4 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
       <div className="min-w-0">
         <h3 className="font-display text-title font-semibold stretch-condensed text-bone">
           {/* Stretched link: the whole row opens the case study */}
@@ -72,7 +72,14 @@ function CompactRow({ project }: { project: Project }) {
   )
 }
 
-export default function Projects() {
+export default function Projects({
+  items = defaultProjects,
+}: {
+  items?: Project[]
+}) {
+  const featuredProjects = items.filter((p) => p.featured)
+  const additionalProjects = items.filter((p) => !p.featured)
+
   return (
     <Section
       id="projects"

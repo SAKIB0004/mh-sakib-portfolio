@@ -1,9 +1,15 @@
 import Section from '@/components/ui/Section'
 import InteractiveCardGallery from '@/components/ui/3d-interactive-card-gallery'
-import { inspirations } from '@/data'
+import { inspirations as defaultInspirations } from '@/data'
+import type { InspirationItem } from '@/types'
 
-export default function Inspiration() {
-  const cards = inspirations.map(({ id, title, poster }) => ({ id, title, image: poster }))
+export default function Inspiration({
+  items = defaultInspirations,
+}: {
+  items?: InspirationItem[]
+}) {
+  if (items.length === 0) return null
+  const cards = items.map(({ id, title, poster }) => ({ id, title, image: poster }))
 
   return (
     <Section

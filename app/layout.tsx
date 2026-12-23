@@ -1,63 +1,84 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { display, body } from '@/lib/fonts'
-import { siteConfig } from '@/data'
+import { getContent } from '@/lib/content'
 import Providers from '@/components/motion/Providers'
-import WebTransitionProvider from '@/components/spider/WebTransitionProvider'
-import TerminalProvider from '@/components/terminal/TerminalProvider'
-import ScrollProgress from '@/components/motion/ScrollProgress'
-import Navbar from '@/components/layout/Navbar'
-import Footer from '@/components/layout/Footer'
+import SiteChrome from '@/components/layout/SiteChrome'
 
-const description =
-  'Computer Science graduate specializing in Machine Learning, NLP, and Computer Vision. Building end-to-end AI systems from research to production.'
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getContent()
+  const description =
+    'Computer Science graduate building backend-focused full-stack applications and applied AI/ML systems with Python, Django, FastAPI, PostgreSQL, React, PyTorch, and RAG.'
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: `${siteConfig.name} — AI/ML Engineer`,
-    template: `%s — ${siteConfig.name}`,
-  },
-  description,
-  keywords: ['AI', 'Machine Learning', 'NLP', 'Computer Vision', 'Deep Learning', 'RAG', 'LangChain', 'LangGraph', 'PyTorch', 'FastAPI', 'Bangladesh', 'Software Engineer'],
-  authors: [{ name: siteConfig.name, url: siteConfig.github }],
-  creator: siteConfig.name,
-  alternates: { canonical: '/' },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: siteConfig.url,
-    title: `${siteConfig.name} — AI/ML Engineer`,
-    description: 'Building intelligent systems from CNNs to production-ready RAG pipelines.',
-    siteName: siteConfig.name,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${siteConfig.name} — AI/ML Engineer`,
-    description: 'Building intelligent systems from CNNs to production-ready RAG pipelines.',
-  },
-  robots: { index: true, follow: true },
+  return {
+    metadataBase: new URL(site.url),
+    title: {
+      default: `${site.name} — ${site.title}`,
+      template: `%s — ${site.name}`,
+    },
+    description,
+    keywords: [
+      'Backend',
+      'Full Stack',
+      'Django',
+      'Django REST Framework',
+      'FastAPI',
+      'PostgreSQL',
+      'React',
+      'Next.js',
+      'AI',
+      'Machine Learning',
+      'NLP',
+      'Computer Vision',
+      'RAG',
+      'LangChain',
+      'LangGraph',
+      'PyTorch',
+      'Bangladesh',
+      'Software Engineer',
+    ],
+    authors: [{ name: site.name, url: site.github }],
+    creator: site.name,
+    alternates: { canonical: '/' },
+    openGraph: {
+      type: 'website',
+      locale: 'en_US',
+      url: site.url,
+      title: `${site.name} — ${site.title}`,
+      description: site.tagline,
+      siteName: site.name,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${site.name} — ${site.title}`,
+      description: site.tagline,
+    },
+    robots: { index: true, follow: true },
+  }
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0B0818',
-  colorScheme: 'dark',
+  themeColor: '#F5F6F3',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
 }
 
-const personJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: siteConfig.name,
-  url: siteConfig.url,
-  jobTitle: 'AI/ML Engineer',
-  alumniOf: 'East West University',
-  address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
-  sameAs: [siteConfig.github, siteConfig.linkedin, siteConfig.kaggle],
-}
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const content = await getContent()
+  const { site } = content
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    url: site.url,
+    jobTitle: site.title,
+    alumniOf: content.education[0]?.institution ?? 'East West University',
+    address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+    sameAs: [site.github, site.linkedin, site.kaggle].filter(Boolean),
+  }
+
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body id="top">
@@ -66,14 +87,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <Providers>
-          <WebTransitionProvider>
-            <TerminalProvider>
-              <ScrollProgress />
-              <Navbar />
-              {children}
-              <Footer />
-            </TerminalProvider>
-          </WebTransitionProvider>
+          <SiteChrome
+            site={content.site}
+            projects={content.projects}
+            skillGroups={content.skillGroups}
+          >
+            {children}
+          </SiteChrome>
         </Providers>
       </body>
     </html>

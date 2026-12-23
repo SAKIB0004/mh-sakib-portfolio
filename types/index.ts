@@ -32,7 +32,7 @@ export interface Experience {
   location?: string
   /** Employment type (Part-time, Internship…). Only rendered when provided. */
   type?: string
-  /** Project the role was spent on, e.g. "Remit365". */
+  /** Optional project the role was spent on. */
   project?: string
   /** One-paragraph summary of the role. */
   summary?: string
@@ -88,12 +88,6 @@ export interface Publication {
   doi?: string
   link?: string
   tech: string[]
-}
-
-export interface Skill {
-  category: string
-  icon: string
-  items: { name: string; level?: number }[]
 }
 
 export interface InspirationItem {
