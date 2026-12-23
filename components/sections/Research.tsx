@@ -1,116 +1,74 @@
-'use client'
-
-import { useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
-import { ChevronDown, ChevronUp, FileText, ExternalLink } from 'lucide-react'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import Section from '@/components/ui/Section'
-import { publications } from '@/data'
+import { publications as defaultPublications } from '@/data'
+import type { Publication } from '@/types'
 
-const statusColors: Record<string, string> = {
-  'Accepted': 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20',
-  'In Preparation': 'text-amber-400 bg-amber-400/10 border-amber-400/20',
-}
-
-function PubCard({ pub, index, inView }: { pub: typeof publications[0]; index: number; inView: boolean }) {
-  const [expanded, setExpanded] = useState(index === 0)
-  const statusKey = pub.status.split('—')[0].trim()
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay: index * 0.1 }}
-      className="rounded-2xl border-glow bg-bg-card overflow-hidden group hover:border-accent-cyan/20 transition-all duration-300"
-    >
-      <div className="p-6">
-        <div className="flex items-start gap-4">
-          {/* Icon */}
-          <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-accent-teal/10 flex items-center justify-center mt-0.5">
-            <FileText size={18} className="text-accent-teal" />
-          </div>
-
-          {/* Content */}
-          <div className="flex-1 min-w-0">
-            {/* Status + venue */}
-            <div className="flex flex-wrap items-center gap-2 mb-3">
-              <span className={`px-2.5 py-1 rounded-full border font-mono text-xs ${statusColors[statusKey] || 'text-blue-400 bg-blue-400/10 border-blue-400/20'}`}>
-                {pub.status}
-              </span>
-              {pub.venue && (
-                <span className="font-mono text-xs text-text-muted truncate">{pub.venue}</span>
-              )}
-            </div>
-
-            {/* Title */}
-            <h3 className="font-display font-semibold text-text-primary text-lg leading-snug mb-3">
-              {pub.title}
-            </h3>
-
-            {/* Authors */}
-            <p className="font-mono text-xs text-text-muted mb-4">
-              {pub.authors.join(' · ')}
-            </p>
-
-            {/* Expandable abstract */}
-            {expanded && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                className="mb-4"
-              >
-                <span className="font-mono text-xs text-accent-teal uppercase tracking-wider">Abstract</span>
-                <p className="font-body text-sm text-text-secondary leading-relaxed mt-2">
-                  {pub.abstract}
-                </p>
-              </motion.div>
-            )}
-
-            {/* Tech */}
-            <div className="flex flex-wrap gap-1.5 mb-4">
-              {pub.tech.map((t) => (
-                <span key={t} className="px-2.5 py-1 rounded-md bg-bg-elevated border border-border-subtle font-mono text-xs text-text-muted">
-                  {t}
-                </span>
-              ))}
-            </div>
-
-            {/* Actions */}
-            <div className="flex items-center gap-3">
-              {pub.doi && (
-                <a href={pub.doi} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 font-mono text-xs text-accent-teal hover:text-accent-cyan transition-colors">
-                  <ExternalLink size={12} /> DOI
-                </a>
-              )}
-              <button
-                onClick={() => setExpanded(!expanded)}
-                className="flex items-center gap-1 font-mono text-xs text-text-muted hover:text-accent-cyan transition-colors ml-auto"
-              >
-                {expanded ? <><ChevronUp size={13} /> Hide Abstract</> : <><ChevronDown size={13} /> Read Abstract</>}
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  )
-}
-
-export default function Research() {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-10% 0px' })
-
+export default function Research({
+  items = defaultPublications,
+}: {
+  items?: Publication[]
+}) {
   return (
     <Section
       id="research"
-      label="#4 — Research"
-      title="Publications & Ongoing Research"
-      subtitle="Papers and ongoing work that turn technical questions into structured investigation and measurable contribution."
+      title="Publications & ongoing research"
+      intro="Papers and ongoing work that turn technical questions into structured investigation and measurable contribution."
     >
-      <div ref={ref} className="space-y-5">
-        {publications.map((pub, i) => (
-          <PubCard key={pub.id} pub={pub} index={i} inView={inView} />
-        ))}
-      </div>
+      <ul className="divide-y divide-line border-y border-line">
+        {items.map((pub, i) => {
+          const accepted = pub.status.startsWith('Accepted')
+          return (
+            <li key={pub.id}>
+              {/* Native disclosure: keyboard/AT accessible with no client JS */}
+              <details className="group py-7" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
+                  <div>
+                    <p className="flex items-center gap-2.5 text-small text-dim">
+                      <span
+                        aria-hidden
+                        className={`h-2 w-2 shrink-0 rounded-full ${
+                          accepted ? 'bg-signal' : 'bg-tertiary/75'
+                        }`}
+                      />
+                      {pub.status}
+                    </p>
+                    <h3 className="mt-3 max-w-[40ch] font-display text-heading font-semibold text-bone transition-colors group-hover:text-signal">
+                      {pub.title}
+                    </h3>
+                  </div>
+                  <ChevronDown
+                    aria-hidden
+                    className="mt-2 shrink-0 text-dim transition-transform duration-300 group-open:rotate-180"
+                  />
+                </summary>
+
+                <div className="mt-5 max-w-[62ch] space-y-4">
+                  {pub.venue && <p className="text-small text-dim">{pub.venue}</p>}
+                  <p className="text-bone/90">{pub.abstract}</p>
+                  <p className="text-small text-dim">
+                    <span className="text-bone">Authors:</span> {pub.authors.join(', ')}
+                  </p>
+                  <p className="text-small text-dim">
+                    <span className="text-bone">Methods:</span> {pub.tech.join(', ')}
+                  </p>
+                  {(pub.link || pub.doi) && (
+                    <a
+                      href={pub.link || `https://doi.org/${pub.doi}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-small font-medium text-signal transition-colors hover:text-tertiary"
+                    >
+                      {pub.doi ? `DOI: ${pub.doi}` : 'Read paper'}
+                      <ArrowUpRight size={15} aria-hidden />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                </div>
+              </details>
+            </li>
+          )
+        })}
+      </ul>
     </Section>
   )
 }

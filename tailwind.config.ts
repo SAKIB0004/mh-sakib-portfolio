@@ -1,72 +1,55 @@
 import type { Config } from 'tailwindcss'
 
+/**
+ * Design tokens live as CSS variables in app/globals.css (RGB channels so
+ * Tailwind opacity modifiers work). The palette is the "magma" colormap used
+ * for saliency / Grad-CAM heat maps — a nod to the explainable-AI work.
+ */
+const channel = (name: string) => `rgb(var(--${name}) / <alpha-value>)`
+
 const config: Config = {
   content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
       fontFamily: {
-        display: ['var(--font-display)', 'serif'],
-        body: ['var(--font-body)', 'sans-serif'],
-        mono: ['var(--font-mono)', 'monospace'],
+        display: ['var(--font-display)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['var(--font-body)', 'ui-serif', 'Georgia', 'serif'],
       },
       colors: {
-        bg: {
-          primary: '#080C14',
-          secondary: '#0D1420',
-          card: '#0F1826',
-          elevated: '#141F30',
+        ink: { DEFAULT: channel('ink'), raised: channel('ink-raised') },
+        line: channel('line'),
+        bone: channel('bone'),
+        dim: channel('dim'),
+        signal: channel('signal'),
+        tertiary: channel('tertiary'),
+        spidey: channel('spidey'),
+        heat: {
+          1: channel('heat-1'),
+          2: channel('heat-2'),
+          3: channel('heat-3'),
+          4: channel('heat-4'),
+          5: channel('heat-5'),
         },
-        accent: {
-          cyan: '#00D4FF',
-          blue: '#0066FF',
-          teal: '#00B4A6',
-          glow: 'rgba(0,212,255,0.15)',
-        },
-        text: {
-          primary: '#F0F6FF',
-          secondary: '#94A3C4',
-          muted: '#4A5A7A',
-        },
-        border: {
-          subtle: 'rgba(0,212,255,0.08)',
-          medium: 'rgba(0,212,255,0.2)',
-          strong: 'rgba(0,212,255,0.4)',
-        }
       },
-      backgroundImage: {
-        'hero-grid': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2300D4FF' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+      fontSize: {
+        // Fluid type scale (clamp: mobile → wide desktop)
+        display: ['clamp(3.4rem, 12.5vw, 12rem)', { lineHeight: '0.88', letterSpacing: '-0.035em' }],
+        title: ['clamp(2.25rem, 5.2vw, 4.25rem)', { lineHeight: '0.98', letterSpacing: '-0.03em' }],
+        heading: ['clamp(1.5rem, 2.6vw, 2.25rem)', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
+        lead: ['clamp(1.2rem, 1.9vw, 1.6rem)', { lineHeight: '1.4' }],
+        body: ['1.0625rem', { lineHeight: '1.7' }],
+        small: ['0.9375rem', { lineHeight: '1.55' }],
       },
-      animation: {
-        'float': 'float 6s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s ease-in-out infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
-        'scan': 'scan 3s linear infinite',
+      spacing: {
+        section: 'clamp(2.5rem, 5vw, 4rem)',
       },
-      keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        glow: {
-          'from': { boxShadow: '0 0 20px rgba(0,212,255,0.3)' },
-          'to': { boxShadow: '0 0 40px rgba(0,212,255,0.6), 0 0 80px rgba(0,102,255,0.2)' },
-        },
-        scan: {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(100vh)' },
-        }
+      maxWidth: { page: '88rem' },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
-      boxShadow: {
-        'glow-sm': '0 0 20px rgba(0,212,255,0.2)',
-        'glow-md': '0 0 40px rgba(0,212,255,0.3)',
-        'glow-lg': '0 0 80px rgba(0,212,255,0.4)',
-        'card': '0 4px 24px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,212,255,0.08)',
-        'card-hover': '0 8px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,212,255,0.2), 0 0 20px rgba(0,212,255,0.1)',
-      }
     },
   },
   plugins: [],

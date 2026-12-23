@@ -1,62 +1,101 @@
-import type { Metadata } from 'next'
-import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
-import { siteConfig } from '@/data'
+import { display, body } from '@/lib/fonts'
+import { getContent } from '@/lib/content'
+import Providers from '@/components/motion/Providers'
+import SiteChrome from '@/components/layout/SiteChrome'
 
-// Premium display font - modern, geometric, technical
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-display',
-  display: 'swap',
-})
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getContent()
+  const description =
+    'Computer Science graduate building backend-focused full-stack applications and applied AI/ML systems with Python, Django, FastAPI, PostgreSQL, React, PyTorch, and RAG.'
 
-// Professional body font - highly optimized for web
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-body',
-  display: 'swap',
-})
-
-// Technical mono font - for labels, code, metadata
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-mono',
-  display: 'swap',
-})
-
-export const metadata: Metadata = {
-  title: `${siteConfig.name} — AI/ML Engineer`,
-  description: 'Computer Science graduate specializing in Machine Learning, NLP, and Computer Vision. Building end-to-end AI systems from research to production.',
-  keywords: ['AI', 'Machine Learning', 'NLP', 'Computer Vision', 'Deep Learning', 'RAG', 'LangChain', 'PyTorch', 'Bangladesh', 'Software Engineer'],
-  authors: [{ name: siteConfig.name }],
-  creator: siteConfig.name,
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://mhsakib.vercel.app',
-    title: `${siteConfig.name} — AI/ML Engineer`,
-    description: 'Building intelligent systems from CNNs to production-ready RAG pipelines.',
-    siteName: siteConfig.name,
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${siteConfig.name} — AI/ML Engineer`,
-    description: 'Building intelligent systems from CNNs to production-ready RAG pipelines.',
-  },
-  robots: { index: true, follow: true },
+  return {
+    metadataBase: new URL(site.url),
+    title: {
+      default: `${site.name} — ${site.title}`,
+      template: `%s — ${site.name}`,
+    },
+    description,
+    keywords: [
+      'Backend',
+      'Full Stack',
+      'Django',
+      'Django REST Framework',
+      'FastAPI',
+      'PostgreSQL',
+      'React',
+      'Next.js',
+      'AI',
+      'Machine Learning',
+      'NLP',
+      'Computer Vision',
+      'RAG',
+      'LangChain',
+      'LangGraph',
+      'PyTorch',
+      'Bangladesh',
+      'Software Engineer',
+    ],
+    authors: [{ name: site.name, url: site.github }],
+    creator: site.name,
+    alternates: { canonical: '/' },
+    openGraph: {
+      type: 'website',
+      locale: 'en_US',
+      url: site.url,
+      title: `${site.name} — ${site.title}`,
+      description: site.tagline,
+      siteName: site.name,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${site.name} — ${site.title}`,
+      description: site.tagline,
+    },
+    robots: { index: true, follow: true },
+  }
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const viewport: Viewport = {
+  themeColor: '#F5F6F3',
+  colorScheme: 'light',
+  width: 'device-width',
+  initialScale: 1,
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const content = await getContent()
+  const { site } = content
+
+  const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    url: site.url,
+    jobTitle: site.title,
+    alumniOf: content.education[0]?.institution ?? 'East West University',
+    address: { '@type': 'PostalAddress', addressLocality: 'Dhaka', addressCountry: 'BD' },
+    sameAs: [site.github, site.linkedin, site.kaggle].filter(Boolean),
+  }
+
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-    >
-      <body>{children}</body>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body id="top">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <Providers>
+          <SiteChrome
+            site={content.site}
+            projects={content.projects}
+            skillGroups={content.skillGroups}
+          >
+            {children}
+          </SiteChrome>
+        </Providers>
+      </body>
     </html>
   )
 }

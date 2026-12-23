@@ -14,14 +14,33 @@ export interface Project {
   status?: string
 }
 
+/** A bullet: plain text, or a labelled one rendered as "**Label:** text". */
+export type ExperiencePoint = string | { label: string; text: string }
+
+/** A titled set of bullets (e.g. one product within a role). */
+export interface ExperienceGroup {
+  title: string
+  points: ExperiencePoint[]
+}
+
 export interface Experience {
   id: string
   role: string
   organization: string
   duration: string
-  location: string
-  type: string
-  responsibilities: string[]
+  /** Only rendered when provided — never guess a location. */
+  location?: string
+  /** Employment type (Part-time, Internship…). Only rendered when provided. */
+  type?: string
+  /** Optional project the role was spent on. */
+  project?: string
+  /** One-paragraph summary of the role. */
+  summary?: string
+  /** Flat bullet list. */
+  responsibilities?: ExperiencePoint[]
+  /** Bullets grouped under sub-headings. */
+  groups?: ExperienceGroup[]
+  technologies?: string[]
 }
 
 export interface Education {
@@ -69,12 +88,6 @@ export interface Publication {
   doi?: string
   link?: string
   tech: string[]
-}
-
-export interface Skill {
-  category: string
-  icon: string
-  items: { name: string; level?: number }[]
 }
 
 export interface InspirationItem {
