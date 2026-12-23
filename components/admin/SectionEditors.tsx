@@ -1,6 +1,7 @@
 'use client'
 
 import { Plus, Trash2 } from 'lucide-react'
+import type { StorageMode } from '@/lib/content'
 import type {
   Achievement,
   Certification,
@@ -27,6 +28,7 @@ import {
   TextInput,
   uniqueId,
 } from './FieldPrimitives'
+import ResumeUploader from './ResumeUploader'
 
 export type SectionId =
   | 'site'
@@ -49,7 +51,17 @@ interface EditorProps {
 /* ==========================================================================
    1. Site & Hero
    ========================================================================== */
-export function SiteHeroEditor({ content, onChange }: EditorProps) {
+interface SiteHeroEditorProps extends EditorProps {
+  mode: StorageMode
+  onSessionExpired?: () => void
+}
+
+export function SiteHeroEditor({
+  content,
+  onChange,
+  mode,
+  onSessionExpired,
+}: SiteHeroEditorProps) {
   const { site, hero } = content
   const setSite = (patch: Partial<typeof site>) =>
     onChange({ ...content, site: { ...site, ...patch } })
@@ -62,7 +74,7 @@ export function SiteHeroEditor({ content, onChange }: EditorProps) {
     <div className="space-y-8">
       <SectionHeader
         title="Site & Hero"
-        description="Identity, headline, social links, resume path, and hero highlights."
+        description="Identity, headline, resume PDF upload, social links, and hero highlights."
       />
 
       <div className="rounded-md border border-line bg-ink-raised p-5 space-y-4">
@@ -80,11 +92,8 @@ export function SiteHeroEditor({ content, onChange }: EditorProps) {
           <Field label="Location">
             <TextInput value={site.location} onChange={(v) => setSite({ location: v })} />
           </Field>
-          <Field label="Site URL">
+          <Field label="Site URL" className="sm:col-span-2">
             <TextInput value={site.url} onChange={(v) => setSite({ url: v })} />
-          </Field>
-          <Field label="Resume PDF path / URL">
-            <TextInput value={site.resumeUrl} onChange={(v) => setSite({ resumeUrl: v })} />
           </Field>
         </div>
 
@@ -112,6 +121,13 @@ export function SiteHeroEditor({ content, onChange }: EditorProps) {
           </div>
         </div>
       </div>
+
+      <ResumeUploader
+        resumeUrl={site.resumeUrl}
+        onResumeUrlChange={(url) => setSite({ resumeUrl: url })}
+        mode={mode}
+        onSessionExpired={onSessionExpired}
+      />
 
       <div className="rounded-md border border-line bg-ink-raised p-5 space-y-4">
         <h3 className="font-display text-small font-semibold text-bone">Hero display &amp; stats</h3>

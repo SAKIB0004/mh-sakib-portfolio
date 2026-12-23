@@ -453,7 +453,17 @@ export default function AdminClient({
             </div>
           ) : (
             <>
-              {active === 'site' && <SiteHeroEditor content={content} onChange={setContent} />}
+              {active === 'site' && (
+                <SiteHeroEditor
+                  content={content}
+                  onChange={setContent}
+                  mode={mode}
+                  onSessionExpired={() => {
+                    setAuthenticated(false)
+                    setContent(null)
+                  }}
+                />
+              )}
               {active === 'about' && <AboutEditor content={content} onChange={setContent} />}
               {active === 'skills' && <SkillsEditor content={content} onChange={setContent} />}
               {active === 'experience' && (

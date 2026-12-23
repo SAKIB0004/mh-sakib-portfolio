@@ -31,15 +31,17 @@ export function moveItem<T>(list: T[], index: number, direction: -1 | 1): T[] {
 export function Field({
   label,
   hint,
+  className,
   children,
 }: {
   label: string
   hint?: string
+  className?: string
   children: React.ReactNode
 }) {
   return (
-    <label className="block space-y-1.5">
-      <span className="flex items-baseline justify-between gap-2 font-display text-xs font-semibold text-bone">
+    <label className={`block space-y-1.5 ${className ?? ''}`.trim()}>
+      <span className="flex flex-wrap items-baseline justify-between gap-2 font-display text-xs font-semibold text-bone">
         <span>{label}</span>
         {hint && <span className="font-normal text-dim">{hint}</span>}
       </span>
