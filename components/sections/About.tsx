@@ -22,7 +22,7 @@ export default function About({ about = defaultAbout }: { about?: AboutContent }
       </div>
 
       {about.strengths.length > 0 && (
-        <dl className="mt-14 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {about.strengths.map((s, idx) => (
             <div key={`${s.term}-${idx}`} className="border-t border-line pt-5">
               <dt className="font-display text-heading font-semibold stretch-condensed text-bone">

@@ -47,6 +47,11 @@ export function useActiveSection(
       const line = window.innerHeight * LINE
       let current = ''
       for (const el of targets) if (el.getBoundingClientRect().top <= line) current = el.id
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24
+      if (atBottom && targets.length > 0) {
+        current = targets[targets.length - 1].id
+      }
       latest.current = current
       if (!locked.current) setActive(current)
     }

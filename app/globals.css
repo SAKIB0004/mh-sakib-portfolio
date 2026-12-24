@@ -141,7 +141,10 @@ p {
   }
 
   body,
-  footer {
+  footer,
+  footer *,
+  #projects,
+  #projects * {
     background: #ffffff !important;
     color: #111111 !important;
     backdrop-filter: none !important;

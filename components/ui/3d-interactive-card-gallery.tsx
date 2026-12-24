@@ -109,7 +109,7 @@ export default function InteractiveCardGallery({ cards, label, className }: Inte
           dragStartX.current = null
           setTilt({ x: 0, y: 0 })
         }}
-        className="relative mx-auto flex h-[26rem] w-full max-w-3xl touch-pan-y items-center justify-center overflow-hidden sm:h-[30rem]"
+        className="relative mx-auto flex h-[24.5rem] w-full max-w-3xl touch-pan-y items-center justify-center overflow-hidden sm:h-[26.5rem]"
       >
         {cards.map((card, index) => {
           const isActive = index === active
@@ -170,7 +170,7 @@ export default function InteractiveCardGallery({ cards, label, className }: Inte
         {`${current.title}, ${active + 1} of ${cards.length}`}
       </p>
 
-      <div className="mt-6 flex items-center justify-center gap-6">
+      <div className="mt-4 flex items-center justify-center gap-6">
         <button
           type="button"
           onClick={() => go(active - 1)}

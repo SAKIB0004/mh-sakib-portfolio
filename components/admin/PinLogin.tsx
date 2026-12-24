@@ -53,11 +53,21 @@ export default function PinLogin({
       id="main"
       className="flex min-h-[100svh] flex-col items-center justify-center px-5 py-12"
     >
-      <div className="w-full max-w-md rounded-lg border border-line bg-ink-raised p-7 shadow-sm sm:p-8">
+      <div className="relative w-full max-w-md overflow-hidden rounded-lg border border-line bg-ink-raised p-7 shadow-sm sm:p-8">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-signal"
+        />
         <div className="flex items-center justify-between">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line bg-ink text-signal">
-            <Lock size={18} aria-hidden />
-          </span>
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-10 w-10 flex-col items-center justify-center rounded-[6px] bg-bone font-display text-xs font-extrabold leading-none tracking-tight text-ink">
+              <span>MHS</span>
+              <span aria-hidden className="mt-1 h-[2px] w-5 rounded-full bg-signal" />
+            </span>
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-line bg-ink text-signal">
+              <Lock size={14} aria-hidden />
+            </span>
+          </div>
           <span className="rounded border border-line bg-ink px-2.5 py-1 font-display text-xs font-medium text-dim">
             {mode === 'github' ? 'GitHub CMS' : 'Local JSON'}
           </span>

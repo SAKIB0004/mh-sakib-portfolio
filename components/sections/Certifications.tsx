@@ -20,7 +20,7 @@ export default function Certifications({
       title="Certifications"
       intro="Verified certifications and learning milestones that support my practical AI/ML, agentic systems, and production-oriented engineering skill set."
     >
-      <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2">
+      <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
         {display.map((cert) => (
           <CertificateCard key={cert.id} cert={cert} />
         ))}
@@ -29,7 +29,7 @@ export default function Certifications({
       {hasMore && (
         <Link
           href="/certifications"
-          className="group mt-14 inline-flex min-h-[48px] items-center gap-3 font-display text-heading font-semibold stretch-condensed text-bone transition-colors hover:text-signal"
+          className="group mt-10 inline-flex min-h-[48px] items-center gap-3 font-display text-heading font-semibold stretch-condensed text-bone transition-colors hover:text-signal"
         >
           View all {items.length} certifications
           <ArrowRight

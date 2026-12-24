@@ -8,13 +8,17 @@ const link =
 /** GitHub + live demo links (real URLs from data only). */
 export default function ProjectLinks({ project, className = '' }: { project: Project; className?: string }) {
   const demo = demoUrl(project)
+  const hasGithub = Boolean(project.github?.trim())
+  if (!hasGithub && !demo) return null
   return (
     <div className={`flex flex-wrap items-center gap-x-6 ${className}`}>
-      <a href={project.github} target="_blank" rel="noopener noreferrer" className={link}>
-        <Github size={16} aria-hidden />
-        GitHub
-        <span className="sr-only"> repository for {project.title} (opens in a new tab)</span>
-      </a>
+      {hasGithub && (
+        <a href={project.github} target="_blank" rel="noopener noreferrer" className={link}>
+          <Github size={16} aria-hidden />
+          GitHub
+          <span className="sr-only"> repository for {project.title} (opens in a new tab)</span>
+        </a>
+      )}
       {demo && (
         <a href={demo} target="_blank" rel="noopener noreferrer" className={link}>
           <ExternalLink size={16} aria-hidden />

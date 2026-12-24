@@ -7,7 +7,7 @@ import { duration, ease } from '@/lib/motion'
 interface MaskRevealProps {
   children: React.ReactNode
   /** Rendered element for the outer wrapper (keeps heading semantics). */
-  as?: 'h1' | 'h2' | 'h3' | 'p' | 'div'
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'div' | 'span'
   id?: string
   className?: string
   delay?: number

@@ -43,12 +43,14 @@ export async function PUT(req: NextRequest) {
   try {
     const result = await saveContent(validated.data, commitMessage)
 
-    // Immediately invalidate Next.js cache across all portfolio routes
+    // Immediately invalidate Next.js cache across all portfolio routes & metadata
     revalidateTag(CONTENT_TAG)
     revalidatePath('/', 'layout')
     revalidatePath('/')
     revalidatePath('/certifications')
     revalidatePath('/projects/[id]', 'page')
+    revalidatePath('/manifest.webmanifest')
+    revalidatePath('/sitemap.xml')
 
     return NextResponse.json({ ok: true, ...result })
   } catch (err) {

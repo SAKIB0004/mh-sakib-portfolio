@@ -49,13 +49,27 @@ interface AdminClientProps {
   initialContent: PortfolioContent | null
 }
 
+const SECTION_LIVE_HREF: Record<SectionId, string> = {
+  site: '/',
+  about: '/#about',
+  skills: '/#skills',
+  experience: '/#experience',
+  projects: '/#projects',
+  research: '/#research',
+  education: '/#education',
+  achievements: '/#achievements',
+  certifications: '/certifications',
+  inspirations: '/#inspiration',
+  opportunities: '/#looking-for',
+}
+
 const NAV_ITEMS: {
   id: SectionId
   label: string
   icon: LucideIcon
   count?: (c: PortfolioContent) => number
 }[] = [
-  { id: 'site', label: 'Site & Hero', icon: Sparkles },
+  { id: 'site', label: 'Site, Hero & Contact', icon: Sparkles },
   { id: 'about', label: 'About', icon: User },
   { id: 'skills', label: 'Skills', icon: Cpu, count: (c) => c.skillGroups.length },
   { id: 'experience', label: 'Experience', icon: BriefcaseBusiness, count: (c) => c.experience.length },
@@ -261,8 +275,12 @@ export default function AdminClient({
       <header className="sticky top-0 z-30 border-b border-line bg-ink-raised/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-page flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
+            <span className="inline-flex h-8 w-8 shrink-0 flex-col items-center justify-center rounded-[5px] bg-bone font-display text-[10px] font-extrabold leading-none tracking-tight text-ink">
+              <span>MHS</span>
+              <span aria-hidden className="mt-0.5 h-[2px] w-4 rounded-full bg-signal" />
+            </span>
             <span className="font-display text-lg font-bold uppercase tracking-tight stretch-condensed text-bone">
-              MH Sakib · Admin
+              Admin Studio
             </span>
             <span className="rounded border border-line bg-ink px-2 py-0.5 font-display text-xs font-medium text-dim">
               {mode === 'github' ? 'GitHub CMS' : 'Local JSON'}
@@ -335,11 +353,12 @@ export default function AdminClient({
             />
 
             <Link
-              href="/"
+              href={SECTION_LIVE_HREF[active]}
               target="_blank"
+              title="Open this section on the live site"
               className="inline-flex h-10 items-center gap-1.5 rounded-[4px] border border-line bg-ink px-3 font-display text-xs font-medium text-dim transition-colors duration-200 hover:border-bone hover:text-bone"
             >
-              <span className="hidden sm:inline">View site</span>
+              <span className="hidden sm:inline">Preview section</span>
               <ExternalLink size={14} aria-hidden="true" />
             </Link>
 

@@ -40,7 +40,7 @@ export default function Experience({
           // location / type are optional: show only what is actually known
           const meta = [job.duration, job.location, job.type].filter(Boolean).join('; ')
           return (
-            <li key={job.id} className="py-10 first:pt-0 last:pb-0">
+            <li key={job.id} className="py-8 first:pt-0 last:pb-0">
               <h3 className="font-display text-heading font-semibold text-bone">{job.role}</h3>
               <p className="mt-2 text-bone">{job.organization}</p>
               <p className="text-small text-dim">{meta}</p>
@@ -55,7 +55,7 @@ export default function Experience({
               {job.responsibilities && <Points points={job.responsibilities} className="mt-6" />}
 
               {job.groups?.map((g, gi) => (
-                <div key={`${g.title}-${gi}`} className="mt-8">
+                <div key={`${g.title}-${gi}`} className="mt-6">
                   <h4 className="font-display font-semibold text-bone">{g.title}</h4>
                   <Points points={g.points} className="mt-3" />
                 </div>

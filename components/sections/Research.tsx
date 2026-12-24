@@ -13,6 +13,8 @@ export default function Research({
       id="research"
       title="Publications & ongoing research"
       intro="Papers and ongoing work that turn technical questions into structured investigation and measurable contribution."
+      topBorder={false}
+      className="mt-10 sm:mt-12"
     >
       <ul className="divide-y divide-line border-y border-line">
         {items.map((pub, i) => {

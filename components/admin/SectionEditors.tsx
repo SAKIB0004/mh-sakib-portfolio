@@ -1,6 +1,6 @@
 'use client'
 
-import { Plus, Trash2 } from 'lucide-react'
+import { ExternalLink, Plus, Trash2 } from 'lucide-react'
 import type { StorageMode } from '@/lib/content'
 import type {
   Achievement,
@@ -73,8 +73,8 @@ export function SiteHeroEditor({
   return (
     <div className="space-y-8">
       <SectionHeader
-        title="Site & Hero"
-        description="Identity, headline, resume PDF upload, social links, and hero highlights."
+        title="Site, Hero & Contact"
+        description="Controls the Hero, D1 Contact CTA & dialog, Resume PDF in public/, and the Deep Pine Ink Footer."
       />
 
       <div className="rounded-md border border-line bg-ink-raised p-5 space-y-4">
@@ -102,7 +102,10 @@ export function SiteHeroEditor({
         </Field>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Availability status text">
+          <Field
+            label="Availability status badge"
+            hint="Shown in D1 Contact pill"
+          >
             <TextInput
               value={site.availabilityText}
               onChange={(v) => setSite({ availabilityText: v })}
@@ -116,7 +119,7 @@ export function SiteHeroEditor({
                 onChange={(e) => setSite({ availableForWork: e.target.checked })}
                 className="h-4 w-4 accent-signal"
               />
-              <span>Available for work</span>
+              <span>Show availability badge in Contact</span>
             </label>
           </div>
         </div>
@@ -192,7 +195,14 @@ export function SiteHeroEditor({
       </div>
 
       <div className="rounded-md border border-line bg-ink-raised p-5 space-y-4">
-        <h3 className="font-display text-small font-semibold text-bone">Social links &amp; labels</h3>
+        <div>
+          <h3 className="font-display text-small font-semibold text-bone">
+            Social profiles (Navbar &amp; Pine Ink Footer)
+          </h3>
+          <p className="mt-0.5 text-xs text-dim">
+            Leave any URL blank to hide that profile from the footer and navbar.
+          </p>
+        </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="GitHub URL">
             <TextInput value={site.github} onChange={(v) => setSite({ github: v })} />
@@ -607,7 +617,7 @@ export function ProjectsEditor({ content, onChange }: EditorProps) {
     <div className="space-y-5">
       <SectionHeader
         title="Projects"
-        description="Featured projects appear prominently on the homepage; non-featured appear under Additional projects. Case studies auto-route to /projects/[id]."
+        description="Powers the Deep Pine Ink Projects Exhibition (Featured / All tabs) and /projects/[id] case study pages. The top 3 features and status badge appear in the live preview card."
         onAdd={() =>
           setItems([
             {
@@ -621,6 +631,7 @@ export function ProjectsEditor({ content, onChange }: EditorProps) {
               github: 'https://github.com/SAKIB0004/',
               category: 'fullstack',
               featured: true,
+              status: 'Featured',
             },
             ...items,
           ])
@@ -632,14 +643,27 @@ export function ProjectsEditor({ content, onChange }: EditorProps) {
           <ItemCard
             key={p.id}
             title={p.title}
-            subtitle={`/projects/${p.id} · ${p.category.toUpperCase()}`}
-            badge={p.featured ? 'Featured' : 'Additional'}
+            subtitle={`/projects/${p.id} · ${p.category.toUpperCase()}${p.status ? ` · ${p.status}` : ''}`}
+            badge={p.featured ? 'Featured' : 'All only'}
             index={i}
             total={items.length}
             onMoveUp={() => setItems(moveItem(items, i, -1))}
             onMoveDown={() => setItems(moveItem(items, i, 1))}
             onDelete={() => setItems(items.filter((_, idx) => idx !== i))}
           >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3 text-xs">
+              <span className="font-mono text-dim">/projects/{p.id}</span>
+              <a
+                href={`/projects/${p.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-display font-medium text-signal hover:text-bone"
+              >
+                <span>Open case study</span>
+                <ExternalLink size={12} aria-hidden />
+              </a>
+            </div>
+
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Title" hint='Use "Name — Subtitle"'>
                 <TextInput value={p.title} onChange={(v) => update(i, { title: v })} />
@@ -659,7 +683,14 @@ export function ProjectsEditor({ content, onChange }: EditorProps) {
                   <option value="research">Research</option>
                 </SelectInput>
               </Field>
-              <div className="flex items-end pb-2">
+              <Field label="Status badge" hint="Shown on exhibition preview card">
+                <TextInput
+                  placeholder="Featured, Production, Research…"
+                  value={p.status ?? ''}
+                  onChange={(v) => update(i, { status: v || undefined })}
+                />
+              </Field>
+              <div className="flex items-center sm:col-span-2">
                 <label className="inline-flex cursor-pointer items-center gap-2.5 text-small text-bone">
                   <input
                     type="checkbox"
@@ -667,21 +698,33 @@ export function ProjectsEditor({ content, onChange }: EditorProps) {
                     onChange={(e) =>
                       update(i, {
                         featured: e.target.checked,
-                        status: e.target.checked ? 'Featured' : 'Additional Project',
+                        status:
+                          !p.status || p.status === 'Featured' || p.status === 'Additional Project'
+                            ? e.target.checked
+                              ? 'Featured'
+                              : 'Additional Project'
+                            : p.status,
                       })
                     }
                     className="h-4 w-4 accent-signal"
                   />
-                  <span>Featured on homepage</span>
+                  <span>Include in Featured tab on homepage</span>
                 </label>
               </div>
-              <Field label="GitHub URL">
+              <Field label="GitHub URL" hint="optional">
                 <TextInput value={p.github} onChange={(v) => update(i, { github: v })} />
               </Field>
               <Field label="Live Demo URL" hint="optional">
                 <TextInput
                   value={p.demo ?? ''}
                   onChange={(v) => update(i, { demo: v || undefined })}
+                />
+              </Field>
+              <Field label="Hugging Face Space URL" hint="optional" className="sm:col-span-2">
+                <TextInput
+                  placeholder="https://huggingface.co/spaces/…"
+                  value={p.hfSpace ?? ''}
+                  onChange={(v) => update(i, { hfSpace: v || undefined })}
                 />
               </Field>
             </div>

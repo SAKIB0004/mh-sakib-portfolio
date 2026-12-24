@@ -16,7 +16,7 @@ export default function Education({
       {/* A real sequence in time, so a timeline is the right structure */}
       <ol className="relative ml-1 border-l border-line">
         {items.map((edu) => (
-          <li key={edu.id} className="relative pb-12 pl-8 last:pb-0">
+          <li key={edu.id} className="relative pb-9 pl-8 last:pb-0">
             <span
               aria-hidden
               className="absolute -left-[5px] top-2 h-[9px] w-[9px] rounded-full bg-signal ring-4 ring-ink"

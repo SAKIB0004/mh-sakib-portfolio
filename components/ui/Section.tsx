@@ -9,6 +9,8 @@ interface SectionProps {
   className?: string
   /** Pin the title while the (long) content column scrolls. */
   stickyTitle?: boolean
+  /** Render the top hairline divider (disable right after full-bleed dark bands). */
+  topBorder?: boolean
 }
 
 /**
@@ -22,6 +24,7 @@ export default function Section({
   children,
   className,
   stickyTitle = true,
+  topBorder = true,
 }: SectionProps) {
   return (
     <section
@@ -29,7 +32,12 @@ export default function Section({
       aria-labelledby={`${id}-title`}
       className={cn('mt-section scroll-mt-24 px-5 sm:px-8 lg:px-12', className)}
     >
-      <div className="mx-auto grid max-w-page gap-10 border-t border-line pt-10 lg:grid-cols-12 lg:gap-12 lg:pt-14">
+      <div
+        className={cn(
+          'mx-auto grid max-w-page gap-10 lg:grid-cols-12 lg:gap-12',
+          topBorder ? 'border-t border-line pt-10 lg:pt-14' : 'pt-2 lg:pt-4'
+        )}
+      >
         <header
           className={cn(
             'lg:col-span-4 xl:col-span-4 lg:self-start',

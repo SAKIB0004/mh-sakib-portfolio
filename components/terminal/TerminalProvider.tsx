@@ -115,10 +115,10 @@ function TerminalPanel({
     return () => returnFocus.current?.focus?.()
   }, [])
 
-  // Escape closes from anywhere inside the panel (including the suggestion chips).
+  // Escape closes from anywhere inside the panel unless a higher-layer modal handled it first.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !e.defaultPrevented) {
         e.preventDefault()
         onClose()
       }

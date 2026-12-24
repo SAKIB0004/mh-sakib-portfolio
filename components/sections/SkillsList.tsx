@@ -115,7 +115,7 @@ export default function SkillsList({
               ease: ease.out,
               delay: reduce ? 0 : groupIndex * 0.05,
             }}
-            className="group grid gap-4 border-t border-line py-7 first:border-t-0 first:pt-0 md:grid-cols-[12.5rem_minmax(0,1fr)] md:gap-8"
+            className="group grid gap-4 border-t border-line py-7 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[12.5rem_minmax(0,1fr)] md:gap-8"
           >
             <dt className="flex items-center gap-2.5 text-small font-medium text-bone md:items-start md:pt-2">
               <CategoryIcon

@@ -39,7 +39,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
   const next = index < projects.length - 1 ? projects[index + 1] : undefined
 
   return (
-    <main id="main" className="px-5 pb-8 pt-32 sm:px-8 lg:px-12">
+    <main id="main" className="px-5 pt-24 sm:px-8 sm:pt-28 lg:px-12">
       <article className="mx-auto max-w-page">
         <Link
           href="/#projects"

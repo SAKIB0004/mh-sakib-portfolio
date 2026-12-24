@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next'
-import { siteConfig } from '@/data'
+import { getContent } from '@/lib/content'
 
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const { site } = await getContent()
   return {
-    name: `${siteConfig.name} — ${siteConfig.title}`,
+    name: `${site.name} — ${site.title}`,
     short_name: 'MH Sakib',
-    description: siteConfig.tagline,
+    description: site.tagline,
     start_url: '/',
     display: 'standalone',
     background_color: '#F5F6F3',
@@ -15,6 +16,11 @@ export default function manifest(): MetadataRoute.Manifest {
         src: '/icon.svg',
         sizes: 'any',
         type: 'image/svg+xml',
+      },
+      {
+        src: '/apple-icon.png',
+        sizes: '180x180',
+        type: 'image/png',
       },
     ],
   }
